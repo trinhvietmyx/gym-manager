@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="QLGYM.BUS/QLGYM.BUS.csproj" Id="ad14b17e-07ef-4994-969e-722b473cf0cc" />
+  <Project Path="QLGYM.DAL/QLGYM.DAL.csproj" Id="35391947-d2db-4f93-b448-8242fe3394d6" />
+  <Project Path="QLGYM.GUI/QLGYM.GUI.csproj" Id="6e52c3fa-0b3c-437b-8b8b-b9fc045fcf40" />
+</Solution>

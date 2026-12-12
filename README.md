@@ -1,4 +1,6 @@
-# 🏋️ Quản lý phòng gym
+![Quản lý phòng gym — banner với dàn tạ tay](docs/assets/gym-banner.png)
+
+# Quản lý phòng gym
 
 **Ứng dụng Windows quản lý hoạt động hằng ngày của phòng gym.**
 

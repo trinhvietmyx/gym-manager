@@ -1,8 +1,14 @@
-# Quản lý phòng gym
+# 🏋️ Quản lý phòng gym
 
-Ứng dụng desktop tiếng Việt dành cho quản trị viên, nhân viên và huấn luyện viên. Ứng dụng quản lý hồ sơ hội viên, đăng ký gói tập, thanh toán, lịch tập, lượt ra vào và thiết bị phòng gym.
+**Ứng dụng Windows quản lý hoạt động hằng ngày của phòng gym.**
 
-## Chức năng
+Nhân viên có thể tiếp nhận hội viên, đăng ký gói tập, ghi nhận thanh toán và theo dõi lượt ra vào. Huấn luyện viên xem lịch làm việc và chi tiết từng buổi tập. Quản trị viên quản lý tài khoản và theo dõi hoạt động qua bảng tổng quan và báo cáo.
+
+**C# · Windows Forms · .NET Framework 4.7.2 / 4.8 · SQL Server**
+
+[Cài đặt](#cài-đặt-và-chạy-trên-windows) · [Dùng thử](#dùng-thử-với-dữ-liệu-mẫu) · [Kiến trúc](#kiến-trúc-và-công-nghệ) · [Xử lý lỗi](#xử-lý-lỗi-thường-gặp)
+
+## Chức năng chính
 
 | Phân hệ | Chức năng |
 | --- | --- |
@@ -13,16 +19,6 @@
 | Thiết bị | Quản lý loại thiết bị, từng thiết bị, tình trạng và lịch sử bảo trì. |
 | Báo cáo | Xem số liệu tổng quan, lọc báo cáo doanh thu và xuất CSV hoặc HTML. |
 | Tài khoản | Đăng nhập theo vai trò và quản lý tài khoản bằng quyền quản trị viên. |
-
-## Công nghệ và cấu trúc
-
-Dự án sử dụng C#, Windows Forms, SQL Server và Entity Framework 6.5.1. Giao diện sử dụng ReaLTaiizor. Tính năng webcam dùng AForge.Video.DirectShow.
-
-| Project | Nền tảng | Vai trò |
-| --- | --- | --- |
-| [`QLGYM.GUI`](QLGYM.GUI/) | .NET Framework 4.8 | Màn hình, điều hướng và tương tác người dùng. |
-| [`QLGYM.BUS`](QLGYM.BUS/) | .NET Framework 4.7.2 | Các dịch vụ nghiệp vụ. |
-| [`QLGYM.DAL`](QLGYM.DAL/) | .NET Framework 4.7.2 | Mô hình dữ liệu, `GymContext` và migrations. |
 
 ## Cài đặt và chạy trên Windows
 
@@ -42,12 +38,17 @@ cd QL-Phong-Gym
 
 Mở [`QuanLyPhongGym_ProMax.slnx`](QuanLyPhongGym_ProMax.slnx) trong Visual Studio. Trong **Solution Explorer**, nhấp chuột phải vào solution và chọn **Restore NuGet Packages**. Đặt `QLGYM.GUI` làm startup project rồi chọn **Build Solution**. [Hướng dẫn khôi phục gói của NuGet](https://learn.microsoft.com/en-us/nuget/consume-packages/package-restore)
 
-Nếu Visual Studio báo lỗi khi mở `.slnx`, cập nhật Visual Studio hoặc dùng .NET 10 SDK để tạo solution `.sln` cục bộ chứa cùng ba project. Sau đó mở `QLGymLocal.sln` và thực hiện lại các bước trên.
+<details>
+<summary>Dùng Visual Studio cũ chưa hỗ trợ <code>.slnx</code></summary>
+
+Nếu máy có .NET 10 SDK, chạy các lệnh sau từ thư mục repo để tạo solution `.sln` cục bộ. Sau đó mở `QLGymLocal.sln`, khôi phục NuGet, đặt startup project và build.
 
 ```powershell
 dotnet new sln --format sln -n QLGymLocal
 dotnet sln QLGymLocal.sln add QLGYM.DAL/QLGYM.DAL.csproj QLGYM.BUS/QLGYM.BUS.csproj QLGYM.GUI/QLGYM.GUI.csproj
 ```
+
+</details>
 
 ### 3. Cấu hình cơ sở dữ liệu
 
@@ -67,17 +68,37 @@ Mở **Tools → NuGet Package Manager → Package Manager Console**, rồi ch�
 Update-Database -ProjectName QLGYM.DAL -StartUpProjectName QLGYM.GUI -ConnectionStringName GymContext -Verbose
 ```
 
-### 4. Chạy ứng dụng và đăng nhập
+### 4. Khởi động ứng dụng
 
-Nhấn **F5** trong Visual Studio. Trên cơ sở dữ liệu mới đã được nạp dữ liệu mẫu, có thể dùng các tài khoản sau.
+Nhấn **F5** trong Visual Studio để mở màn hình đăng nhập.
 
-| Vai trò | Tên đăng nhập | Mật khẩu demo |
+## Dùng thử với dữ liệu mẫu
+
+Migration nạp sẵn hội viên, gói tập, huấn luyện viên, giao dịch và lượt check-in trên cơ sở dữ liệu mới. Các tài khoản demo dùng chung mật khẩu `123`.
+
+| Vai trò | Tên đăng nhập | Màn hình có thể thử |
 | --- | --- | --- |
-| Quản trị viên | `admin1` hoặc `admin2` | `123` |
-| Nhân viên | `staff` | `123` |
-| Huấn luyện viên | `hlv1` | `123` |
+| Quản trị viên | `admin1` hoặc `admin2` | Quản lý tài khoản và dashboard |
+| Nhân viên | `staff` | Hội Viên, Đăng Ký DV và Check-In |
+| Huấn luyện viên | `hlv1` | Lịch làm việc và chi tiết buổi tập |
 
-Để thử luồng nghiệp vụ, đăng nhập bằng `staff`, mở danh sách hội viên, chọn một hội viên mẫu rồi vào **Đăng ký dịch vụ** để chọn gói tập và ghi nhận thanh toán. Đăng nhập bằng `hlv1` để xem màn hình lịch làm việc của huấn luyện viên.
+**Thử một lượt đăng ký gói tập.** Đăng nhập bằng `staff`, mở **Đăng Ký DV**, chọn hội viên mẫu và gói tập, rồi ghi nhận thanh toán. Mở **Check-In** để thử ghi giờ vào và giờ ra cho hội viên có gói còn hiệu lực.
+
+## Kiến trúc và công nghệ
+
+```mermaid
+flowchart LR
+    GUI["QLGYM.GUI<br/>Windows Forms"] --> BUS["QLGYM.BUS<br/>Dịch vụ nghiệp vụ"]
+    GUI --> DAL["QLGYM.DAL<br/>Entity Framework 6"]
+    BUS --> DAL
+    DAL --> DB[("SQL Server")]
+```
+
+| Project | Nền tảng | Mã nguồn chính |
+| --- | --- | --- |
+| [`QLGYM.GUI`](QLGYM.GUI/) | .NET Framework 4.8 | Màn hình WinForms, thành phần giao diện ReaLTaiizor và webcam qua AForge.Video.DirectShow. |
+| [`QLGYM.BUS`](QLGYM.BUS/) | .NET Framework 4.7.2 | Các dịch vụ hội viên, gói tập, đăng ký, thiết bị và báo cáo. |
+| [`QLGYM.DAL`](QLGYM.DAL/) | .NET Framework 4.7.2 | Mô hình dữ liệu, `GymContext`, migrations và dữ liệu mẫu qua Entity Framework 6.5.1. |
 
 ## Xử lý lỗi thường gặp
 
